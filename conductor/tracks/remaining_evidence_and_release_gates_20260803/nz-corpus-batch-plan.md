@@ -413,3 +413,28 @@ readback and rights-qualified storage before credit or activation. Legacy
 credits are not silently migrated. Continue to receive #465/#467/#468 before
 retargeting #469; retain exact receiving-main evidence. No new source reads,
 automatic publication or scope authorization inferred.
+
+#### NZ1 bound worker receiving increment — 2026-12-04
+
+[fyi-archive #470](https://github.com/edithatogo/fyi-archive/pull/470), stacked
+on #469 and #465, now proposes a real-worker integration: exact private
+queue readback and selected range before lease, existing fyi-cli capture,
+original raw inventory plus selected identities and sidecars, private
+content-addressed ZIP, exact Hub revision readback and reconstructed raw
+inventory before controller completion. Raw source files and private logs
+are not uploaded as public Actions artifacts; failed ranges retain a
+sanitized marker and remain held for exact recovery. The owner-controlled
+protected-environment scope must separately authorize the queue, source
+budget and dedicated private raw destination, which must not be the index
+checkpoint dataset. Source-only window, existing pacing and no-cutover
+boundary retained. #465 review corrected malformed row exclusion and shell
+failure handling; #467/#468 review and type/test fixes remain receiving
+candidates. #470 latest checkpoint `f194de39cd905d6137a48e125ba128c27727175b`.
+No source or raw data transfer, environment activation, new permissions or
+completed NZ1 claim. Receive the stack in order onto actual main only after
+exact hosted qualification; then complete the scope-specific hosted canary,
+monitor migration, remaining source inventory and durable corpus coverage.
+The queued offline AI security lane requests a dedicated labelled
+self-hosted runner (archive run 47289458613); distinguish missing runner
+availability from failed test evidence, retain the lane, and qualify its
+actual execution rather than repeatedly requeue identical jobs.
