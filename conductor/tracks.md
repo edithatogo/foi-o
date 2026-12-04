@@ -70,7 +70,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 ---
 
 - [x] **Track: Implement the FOI-O V2 empirical-governance overlay in the existing NZ package.**
-*Link: [./tracks/foi_o_v2_empirical_implementation_20260714/](./tracks/foi_o_v2_empirical_implementation_20260714/)*
+*Link: [./tracks/foi_o_v2_empirical_implementation_20260714/](./tracks/foi_o_v2_empirical_implementation_20260714/)* — repository-native engineering complete; empirical gates remain open in #26/#27 and the remaining-gates track.
 
 ---
 
@@ -78,13 +78,13 @@ This file tracks all major tracks for the project. Each track has its own detail
 *Link: [./tracks/australian_jurisdiction_profiles_20260714/](./tracks/australian_jurisdiction_profiles_20260714/)*
 
 - [x] **Track: Industrialise the Australian jurisdiction rollout with resumable, provenance-pinned pipeline contracts and shared empirical tooling.**
-*Link: [./tracks/australian_jurisdiction_rollout_pipeline_20260731/](./tracks/australian_jurisdiction_rollout_pipeline_20260731/)*
+*Link: [./tracks/australian_jurisdiction_rollout_pipeline_20260731/](./tracks/australian_jurisdiction_rollout_pipeline_20260731/)* — pipeline engineering complete; actual rollout #114 and #115–121 remain open.
 
 - [x] **Track: Remediate AU-CTH annotation reliability and evidence integrity after the nine-unit calibration run.**
 *Link: [./tracks/au_cth_annotation_reliability_remediation_20260722/](./tracks/au_cth_annotation_reliability_remediation_20260722/)*
 
-- [x] **Track: Coordinate remaining evidence and release gates across NZ, Australia, and destination publication.**
-*Link: [./tracks/remaining_evidence_and_release_gates_20260803/](./tracks/remaining_evidence_and_release_gates_20260803/)*
+- [ ] **Track: Coordinate remaining evidence and release gates across NZ, Australia, and destination publication.**
+*Link: [./tracks/remaining_evidence_and_release_gates_20260803/](./tracks/remaining_evidence_and_release_gates_20260803/)* — implementation coordination exists; authentic evidence and promotion remain open. NZ priority: [corpus-first plan](./tracks/remaining_evidence_and_release_gates_20260803/nz-corpus-batch-plan.md).
 
 - [x] **Track: Separate reusable public governance contracts from case-specific approval, provenance, and execution metadata.**
 *Link: [./tracks/public_governance_metadata_refactor_20260803/](./tracks/public_governance_metadata_refactor_20260803/)*
@@ -101,7 +101,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 *Link: [./tracks/dynamic_versioning_and_release_governance/](./tracks/dynamic_versioning_and_release_governance/)*
 
 - [x] **Track: Onboard jurisdictions with independent capability maturity.**
-*Link: [./tracks/jurisdiction_onboarding_and_capability_maturity/](./tracks/jurisdiction_onboarding_and_capability_maturity/)*
+*Link: [./tracks/jurisdiction_onboarding_and_capability_maturity/](./tracks/jurisdiction_onboarding_and_capability_maturity/)* — onboarding contract implemented; jurisdiction execution remains open under #81.
 
 - [x] **Track: Prepare ontology globalisation and registry-quality evidence.**
 *Link: [./tracks/ontology_registry_and_semantic_quality/](./tracks/ontology_registry_and_semantic_quality/)*

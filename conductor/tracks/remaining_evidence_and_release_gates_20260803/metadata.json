@@ -4,7 +4,7 @@
   "type": "chore",
   "status": "in_progress",
   "created_at": "2026-08-03T00:00:00Z",
-  "updated_at": "2026-08-21T00:15:00Z",
+  "updated_at": "2026-12-04T00:00:00Z",
   "description": "Coordinate remaining NZ empirical, Australian source-rights, AU-CTH remediation, and destination release gates.",
   "evidence_schema": "1.0",
   "depends_on": [
@@ -25,12 +25,55 @@
   "human_gate_protocol": "conductor/sole-maintainer-agent-panel-gate-protocol.md",
   "resolution_plan": "conductor/tracks/remaining_evidence_and_release_gates_20260803/gate-resolution-plan.md",
   "gates": [
-    {"id":"G-REMAINING-NZ-PAYLOAD","kind":"local_source_recovery","status":"blocked","evidence":"docs/97-nz-empirical-payload-recovery-outcome-2026-08-03.md"},
-    {"id":"G-REMAINING-NZ-RIGHTS","kind":"human","status":"pending","evidence":"docs/98-nz-authentic-source-content-rights-approval-packet-2026-08-03.md"},
-    {"id":"G-REMAINING-AU-SOURCE-RIGHTS","kind":"external_evidence","status":"pending","evidence":"conductor/tracks/australian_jurisdiction_rollout_pipeline_20260731/source-rights-evidence-register.yaml"},
-    {"id":"G-REMAINING-QLD-REGISTRATION","kind":"human","status":"pending","evidence":"conductor/tracks/australian_jurisdiction_rollout_pipeline_20260731/authoritative-source-rights-plan.md"},
-    {"id":"G-REMAINING-MIRROR-SCOPE","kind":"human","status":"pending","evidence":"conductor/tracks/australian_jurisdiction_rollout_pipeline_20260731/authoritative-source-rights-plan.md"},
-    {"id":"G-REMAINING-AU-CTH-FRESH","kind":"human","status":"pending","evidence":"conductor/tracks/au_cth_annotation_reliability_remediation_20260722/metadata.json"},
-    {"id":"G-REMAINING-RELEASE","kind":"external_action","status":"satisfied","evidence":"conductor/tracks/remaining_evidence_and_release_gates_20260803/github-semantic-core-release-receipt-2026-08-20.md; conductor/tracks/remaining_evidence_and_release_gates_20260803/evidence.jsonl","condition":"Satisfied only by the approved public GitHub release `foi-o-nz-semantic-core-0.1.0` at target `f91d90ffb2232ec88a047d42e273ba9be46a8487`. No other destination is implied or authorized."}
+    {
+      "id": "G-REMAINING-NZ-PAYLOAD",
+      "kind": "local_source_recovery",
+      "status": "blocked",
+      "evidence": "docs/97-nz-empirical-payload-recovery-outcome-2026-08-03.md"
+    },
+    {
+      "id": "G-REMAINING-NZ-RIGHTS",
+      "kind": "human",
+      "status": "pending",
+      "evidence": "docs/98-nz-authentic-source-content-rights-approval-packet-2026-08-03.md"
+    },
+    {
+      "id": "G-REMAINING-AU-SOURCE-RIGHTS",
+      "kind": "external_evidence",
+      "status": "pending",
+      "evidence": "conductor/tracks/australian_jurisdiction_rollout_pipeline_20260731/source-rights-evidence-register.yaml"
+    },
+    {
+      "id": "G-REMAINING-QLD-REGISTRATION",
+      "kind": "human",
+      "status": "pending",
+      "evidence": "conductor/tracks/australian_jurisdiction_rollout_pipeline_20260731/authoritative-source-rights-plan.md"
+    },
+    {
+      "id": "G-REMAINING-MIRROR-SCOPE",
+      "kind": "human",
+      "status": "pending",
+      "evidence": "conductor/tracks/australian_jurisdiction_rollout_pipeline_20260731/authoritative-source-rights-plan.md"
+    },
+    {
+      "id": "G-REMAINING-AU-CTH-FRESH",
+      "kind": "human",
+      "status": "pending",
+      "evidence": "conductor/tracks/au_cth_annotation_reliability_remediation_20260722/metadata.json"
+    },
+    {
+      "id": "G-REMAINING-RELEASE",
+      "kind": "external_action",
+      "status": "satisfied",
+      "evidence": "conductor/tracks/remaining_evidence_and_release_gates_20260803/github-semantic-core-release-receipt-2026-08-20.md; conductor/tracks/remaining_evidence_and_release_gates_20260803/evidence.jsonl",
+      "condition": "Satisfied only by the approved public GitHub release `foi-o-nz-semantic-core-0.1.0` at target `f91d90ffb2232ec88a047d42e273ba9be46a8487`. No other destination is implied or authorized."
+    },
+    {
+      "id": "G-REMAINING-NZ-CORPUS",
+      "kind": "external_evidence",
+      "status": "blocked",
+      "evidence": "conductor/tracks/remaining_evidence_and_release_gates_20260803/nz-corpus-batch-plan.md",
+      "condition": "Public and private file inventories inspected; incomplete CDX pagination at 150 pages, exhausted source-read allowance, disabled index workflow, unqualified hosted queue handoff fyi-archive #465, incomplete normative source/rights and document coverage. No new batch inference or upload implied."
+    }
   ]
 }

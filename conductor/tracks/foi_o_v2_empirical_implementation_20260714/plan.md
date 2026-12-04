@@ -1,7 +1,7 @@
 # Plan: FOI-O V2 empirical implementation
 
-Execution contract: follow [the deterministic runbook](./less-capable-model-runbook.md)
-one packet at a time. A packet is not complete until its exact commands, exit
+Historical bounded-fixture execution contract: follow [the deterministic runbook](./less-capable-model-runbook.md)
+one packet at a time. For the prospective NZ corpus-wide programme use the [corpus-first frontier plan](../remaining_evidence_and_release_gates_20260803/nz-corpus-batch-plan.md); this does not expand any historical authorization. A packet is not complete until its exact commands, exit
 codes, outputs, and commit SHA are recorded below.
 
 ## Phase 1: Reviewed bundle import

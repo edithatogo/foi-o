@@ -4,8 +4,8 @@ rings:
   adopt: [pydantic-v2, rust-foi-process, sourceright, authentext]
   trial: [hypothesis, pyshacl, z3, opentelemetry, pytest-split]
   assess: [robot-widoco-foops, shex, slsa-provenance, dense-hybrid-retrieval]
-  hold: [full-mojo-rewrite, autonomous-legal-agent-swarm]
+  hold: [full-mojo-rewrite, new-mojo-kernels, autonomous-legal-agent-swarm]
 decisions:
   - id: ADR-0005
     status: hold
-    reason: benchmark evidence and human promotion are required before changing the default path
+    reason: Python-first proposed; no verified end-to-end native advantage, JSON bridge is not implemented by the demo CLI; preserve prior evidence and qualify consumer migration before changing runtime

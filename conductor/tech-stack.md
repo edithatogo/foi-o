@@ -3,7 +3,7 @@
 ## Languages and Runtimes
 
 - Python 3.14 is the only supported control-plane runtime (`requires-python = ">=3.14"`; CI tests 3.14.5).
-- Mojo/MAX is the experimental compiled kernel/runtime layer.
+- Mojo/MAX is a frozen experimental compiled kernel/runtime layer; proposed Python-first simplification in [the Ponytail review](../docs/10-mojo-max-strategy.md). No new Mojo investment pending measured end-to-end benefit.
 - RDF/Turtle, JSON-LD, JSON Schema, YAML, Mermaid, and Markdown are used for semantic contracts, fixtures, mappings, diagrams, and documentation.
 
 ## Python Package and CLI
@@ -61,17 +61,19 @@
 
 ## Source Archive Migration
 
-- `edithatogo/fyi-archive` has been archived as the historical capture and
-  orchestration project. Its active functionality is succeeded by
-  `edithatogo/fyi-cli` (Rust workspace: `fyi-cli`, `fyi-core`, `fyi-mcp`),
-  which performs multi-jurisdiction FOI capture against Alaveteli platforms.
+- `edithatogo/fyi-archive` was described as succeeded by `edithatogo/fyi-cli`,
+  but GitHub reports it is not archived (2026-12-04). Resolve command/schema
+  ownership and cutover evidence under #195 before retiring either surface.
+  `fyi-cli` (Rust workspace: `fyi-cli`, `fyi-core`, `fyi-mcp`) performs
+  multi-jurisdiction FOI capture against Alaveteli platforms.
 - Historical evidence, manifests, and provenance records that reference
   `edithatogo/fyi-archive` remain valid as historical records and must not be
   rewritten. New cross-repo dependencies and coordination entries point to
   `edithatogo/fyi-cli`.
-- The published dataset `edithatogo/fyi-archive-nz` on Hugging Face is
-  unaffected by the repository migration and remains the governed NZ corpus
-  source for empirical work.
+- Hugging Face repositories `edithatogo/fyi-archive-nz` (public repository) and
+  the separately inventoried private evidence repository are the starting
+  corpus inventory targets, not proof of completeness or permission to process.
+  See the [NZ corpus-first plan](./tracks/remaining_evidence_and_release_gates_20260803/nz-corpus-batch-plan.md).
 - TOML formatting/checking: taplo.
 - Spelling/typos: typos.
 
