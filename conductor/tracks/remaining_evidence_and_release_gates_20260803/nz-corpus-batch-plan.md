@@ -391,3 +391,25 @@ privacy, new purposes or access conditions are exception gates. No upload,
 analysis, training, disclosure or new publication authorization is implied by
 this plan. No unrestricted corpus material in GitHub. Use deterministic tools
 first and remove duplicate machinery only after caller and compatibility audit.
+
+#### Scheduling and bound receiving — 2026-12-04
+
+Retain the existing bulk live-source preference for 20:00–05:59
+Pacific/Auckland (not a restriction on overnight processing and not an
+operator prohibition established by this review). Existing cap, source
+budget, rights and disabled monitor unchanged. Run all permitted stored-data
+restoration, reconciliation, deterministic transformations, offline model
+qualification, verification and maintenance independently of the source
+window. Use local civil time and shared per-host pacing; 429/503, robots,
+source authority and actual load take precedence over a desired schedule.
+[Archive #469](https://github.com/edithatogo/fyi-archive/pull/469), stacked on
+#465, adds an offline sealed-queue receiver and fresh queue-digest-bound
+controller reservations. The controller CLI verifies the actual ZIP and
+independent pins before generating a candidate lease; count equality alone
+cannot establish identity. New bound completion refuses absent/mismatched
+durable-readback fields. Receipt structure is not authentication; the
+production worker still needs exact private HF retrieval, independent raw
+readback and rights-qualified storage before credit or activation. Legacy
+credits are not silently migrated. Continue to receive #465/#467/#468 before
+retargeting #469; retain exact receiving-main evidence. No new source reads,
+automatic publication or scope authorization inferred.
