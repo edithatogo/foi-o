@@ -3,7 +3,7 @@
 ## Languages and Runtimes
 
 - Python 3.14 is the only supported control-plane runtime (`requires-python = ">=3.14"`; CI tests 3.14.5).
-- Mojo/MAX is the experimental compiled kernel/runtime layer.
+- Mojo/MAX is a frozen experimental compiled kernel/runtime layer; proposed Python-first simplification in [the Ponytail review](../docs/10-mojo-max-strategy.md). No new Mojo investment pending measured end-to-end benefit.
 - RDF/Turtle, JSON-LD, JSON Schema, YAML, Mermaid, and Markdown are used for semantic contracts, fixtures, mappings, diagrams, and documentation.
 
 ## Python Package and CLI

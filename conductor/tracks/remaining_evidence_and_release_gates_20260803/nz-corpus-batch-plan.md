@@ -1,6 +1,6 @@
 # NZ corpus-first frontier qualification — prospective plan
 
-Status: planned, not executed. Maintainer direction 2026-12-04; baseline
+Status: NZ1 read-only inventory and repository-owned handoff preparation partially executed; source capture, complete reconciliation, rights authorization and qualified corpus upload remain blocked. NZ2–NZ5 not executed. Maintainer direction 2026-12-04; baseline
 `2c49854530f510ee4440734a00f295b60776ec2f`. Implements the next work in
 #26, #27, #82, #95, #195 and #81; engineering recovery #111–113/#75/#140.
 Existing track and issue ownership remains canonical; do not create a parallel
@@ -25,8 +25,9 @@ Read-only Hugging Face metadata observed 2026-12-04:
 - Previous verified July manifest contained 33,217 records with null licence
   fields. Those counts are historical, not current coverage. The observed
   repository metadata records do not establish document/attachment coverage,
-  permission, rights or lawful processing; the Viewer inventory request was
-  rate-limited. Do not fetch or expose private contents in public CI.
+  permission, rights or lawful processing. The Viewer and file-tree inventory
+  succeeded on 2026-12-04; see NZ1 receipt below. Do not fetch or expose private
+  contents in public CI.
 
 ## Sequenced implementation and acceptance
 
@@ -85,6 +86,91 @@ Read-only Hugging Face metadata observed 2026-12-04:
   Missing historical two-case bytes need not hold up the prospective census;
   historical conclusions remain limited.
 
+#### NZ1 inventory receipt — 2026-12-04
+
+Read-only evidence at the public HF revision stated above (file tree complete,
+47 files, 31,007,638 bytes; Viewer complete, 33,217 request rows and 14 columns):
+
+| Asset | Observed evidence | Disposition |
+| --- | --- | --- |
+| Request index | JSON 21,433,887 B, Parquet 3,921,208 B; generated card 2026-12-03, manifest SHA-256 `0823ad1214d60264770692d801eff8eba79ac109280616f91096ea0b3a0cd604` | Manifest digest corroborated by dataset provenance and card, not independently downloaded/rehashed in this review |
+| Raw package | One package, 1 request, 2 events, 2 responses, 8 original files; attachments index empty, raw TAR 71,680 B | One bounded package, no archive-wide raw coverage |
+| Private checkpoint evidence | Four ZIPs and one attributes file, complete tree enumerated; prior owner-side transfer and readback receipts | Retained discovery evidence, not document bodies or completed source population; exact private inventory stays restricted |
+| Discovery | 150 pages, 150,000 CDX observations; pagination incomplete; resume key retained | Not unique request count; no production queue or cutover |
+| Missingness | Card reports no non-null attachment, attribution, first-seen, last-updated or item licence fields; state mostly absent | Metadata-only; no inferred content coverage or rights |
+
+Sources: [pinned dataset card](https://huggingface.co/datasets/edithatogo/fyi-archive-nz/blob/a4a99a76fa1059ef8512d216c98b4009912eb426/README.md),
+[pinned provenance](https://huggingface.co/datasets/edithatogo/fyi-archive-nz/blob/a4a99a76fa1059ef8512d216c98b4009912eb426/dist/provenance.json),
+[raw package manifest](https://huggingface.co/datasets/edithatogo/fyi-archive-nz/blob/a4a99a76fa1059ef8512d216c98b4009912eb426/raw-packages/nz-fyi/2026-09-11-34594859899/manifest.json),
+[fyi-archive cutover plan](https://github.com/edithatogo/fyi-archive/blob/0e656465c39cc8d48accbb4746ec298d7329ad46/conductor/tracks/generic_instance_backfill_controller_20260812/plan.md)
+and [#463](https://github.com/edithatogo/fyi-archive/pull/463).
+
+**Owner reconciliation:** both source repositories remain active.
+Capture: fyi-cli master `9dd711c5ee3f14d9b98ff665583c9aad5785d969`;
+orchestration, preservation, publication: fyi-archive main
+`0e656465c39cc8d48accbb4746ec298d7329ad46`. Its README and workflow
+confirm the two-repo split. Cutover disabled, shadow parity incomplete.
+[Upstream #465](https://github.com/edithatogo/fyi-archive/pull/465)
+implements candidate hosted queue sealing and private readback using the
+existing queue builder and mirror; commit `7f5c12c69c0e4bf5f81c94417ca24de4f2647e5f`.
+Hosted tests pending; no actual complete index or queue transfer has occurred.
+Preserve the prior 150-page checkpoint; do not re-read verified pages.
+The [source index workflow](https://github.com/edithatogo/fyi-archive/actions/workflows/nz_historical_source_indexes.yml)
+is manually disabled and the earlier 61-page continuation allowance exhausted.
+
+**Normative-source inventory:** use existing public HF repositories rather than
+duplicate corpus uploads. Candidate pins (metadata only):
+- [Current legislation](https://huggingface.co/datasets/edithatogo/corpus-legislation-nz)
+  `092237323c434626f853328b9ffa35cc418d3c14`.
+- [Historical legislation](https://huggingface.co/datasets/edithatogo/corpus-legislation-nz-historical)
+  `d7ce1a6a4565f3f719c7acc929dca4fa005c7daf`.
+- [DOI snapshot](https://huggingface.co/datasets/edithatogo/nz-legislation-corpus)
+  `389ee079f209a65f1c68efc6adb1d95abd9ce3e4`; distinct preservation role.
+Legislation main `ce5ed968f6beab9b82be96a8c9df4cac671b66fb` has official
+NZ legislation and Gazette source registers; its NZ-OIA/NZ-LGOIMA audit
+remains open. Reconcile OIA/LGOIMA effective versions, commencement,
+Gazette, official guidance, Ombudsman decisions and PSC aggregate series
+under legislation #105 and FOI-O #82; no verified completeness asserted.
+Do not duplicate whole legal corpora into the FYI archive.
+The normative inventories and rights, historical byte and attachment
+availability, source coverage and population denominators remain unresolved.
+
+#### NZ1 consolidated pending decision scope
+
+This is a proposal, not an authorization or a completed frozen population.
+Use one approval for bounded continuation from the 150-page checkpoint
+(new total page cap, paced source access, no repeat reads), followed by
+one immutable rights/storage/processing scope per eligible class. Record
+the approved cap and policy hash before enabling any source-index dispatch;
+do not re-enable the schedule. Use one pinned manifest and private queue
+readback receipt; no production lease until exact completeness and parity
+checks. Capture, private storage, local non-generative evaluation,
+generative inference, public release and training are distinct permissions.
+The current FYI dataset card explicitly states it is not published for model
+training or generative-AI input. No LLM/OCR-model ingestion of authentic
+content until the relevant use and provider/source rights are verified;
+do not interpret generic public-interest research permission as model
+permission. Official legislation, Gazette and guidance sources have
+provider-specific exceptions; maintain separate eligibility and attribution.
+The public/restricted inventories need not be downloaded to an operator's
+computer; use the authorized existing hosted path with value-free receipts.
+Unknown rights, disputed material, privacy risks, absent bytes, unresolved
+archive-only slugs and missing source populations remain excluded/unresolved,
+not silently treated as eligible.
+
+- [x] Inspect both repositories, existing capture/archive interfaces and
+  current public/private HF file trees; confirm current Viewer count and
+  public manifest metadata.
+- [x] Identify source checkpoint and disabled workflow; propose existing
+  hosted handoff implementation in fyi-archive #465.
+- [x] Record normative corpus candidate pins and open NZ legal-source audit.
+- [ ] Receive and qualify #465; independent digest and complete queue receipt.
+- [ ] Obtain explicit new source-read allowance and batch rights/storage/use
+  scope; complete source inventory, classify every item and reconcile all
+  request/document denominators, then verify permitted HF uploads.
+- [ ] Record source/rights/receipt pins and exception accounting. Only then
+  may NZ1 be completed and NZ2 authentic content inference proceed.
+
 ### NZ2 — Batch derivation and deterministic baselines (#26, #95)
 - [ ] Run existing fyi-archive/foi-process/nlp-policy-nz integration on all
   eligible records, not sequential human approvals. Start with metadata-only
@@ -114,8 +200,9 @@ Read-only Hugging Face metadata observed 2026-12-04:
   output, no cross-partition egress, restart/replay tests, negative gate tests.
 
 ### NZ3 — Local model qualification (no default heavy dependency)
-- [ ] Reuse existing optional local MAX/inference adapter boundaries, with
-  task-specific model contracts; start from Python/lexical/regex/native
+- [ ] Reuse existing optional OpenAI-compatible/local inference adapter boundary;
+  MAX is one candidate backend only, not a default requirement. With
+  task-specific model contracts, start from Python/lexical/regex/native
   parsers, Legal-BERT previously pinned but not executed. Benchmark the
   following candidates on a stratified, rights-cleared development split;
   retrieve exact model cards and licenses, pin weights and runtime before use.
