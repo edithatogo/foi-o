@@ -112,8 +112,8 @@ orchestration, preservation, publication: fyi-archive main
 confirm the two-repo split. Cutover disabled, shadow parity incomplete.
 [Upstream #465](https://github.com/edithatogo/fyi-archive/pull/465)
 implements candidate hosted queue sealing and private readback using the
-existing queue builder and mirror; commit `7f5c12c69c0e4bf5f81c94417ca24de4f2647e5f`.
-Hosted tests pending; no actual complete index or queue transfer has occurred.
+existing queue builder and mirror; commit `6caa6013588d848f04384a36f76f594ce90ef4f4` after typed-test remediation.
+Hosted functional tests passed; strict typing requalification pending; no actual complete index or queue transfer has occurred.
 Preserve the prior 150-page checkpoint; do not re-read verified pages.
 The [source index workflow](https://github.com/edithatogo/fyi-archive/actions/workflows/nz_historical_source_indexes.yml)
 is manually disabled and the earlier 61-page continuation allowance exhausted.
@@ -170,6 +170,56 @@ not silently treated as eligible.
   request/document denominators, then verify permitted HF uploads.
 - [ ] Record source/rights/receipt pins and exception accounting. Only then
   may NZ1 be completed and NZ2 authentic content inference proceed.
+
+#### NZ1 operational reconciliation — 2026-12-04
+
+Daily HF synchronization is active; [run 47151587940](https://github.com/edithatogo/fyi-archive/actions/runs/47151587940)
+verified 33,217 records, zero materialised records, no added/updated/removed
+rows, and the existing public manifest digest. The controller
+[run 47285064146](https://github.com/edithatogo/fyi-archive/actions/runs/47285064146)
+reported 33,244 captured records and zero pending batches; it did not
+dispatch more work because workers were considered active. The 27-record
+difference is between counters, not a verified missing-ID list.
+The monthly [publication run 46750506324](https://github.com/edithatogo/fyi-archive/actions/runs/46750506324)
+failed before any publication: no retained merged manifests could be downloaded.
+The index workflow remains disabled; no new source allowance or content-use
+rights inferred. [Archive PR #467](https://github.com/edithatogo/fyi-archive/pull/467)
+protects independent HF raw-package roots against destructive cleanup and
+records the recovery lane in the existing archive track. It does not recover
+missing bytes. Recover exact retained inputs or explicitly approved bounded
+recapture; qualify durable delta/raw-package preservation before state advances.
+Reconcile controller leases and exact request IDs; never release active work
+or overwrite the public manifest using incomplete data.
+
+#### Shared autonomous maintenance
+
+- [FOI-O #226](https://github.com/edithatogo/foi-o/pull/226) and
+  [archive #466](https://github.com/edithatogo/fyi-archive/pull/466) adopt
+  the existing central, immutable read-only conflict observer from
+  repository-standards revision `57e4a2ef8ed8b0739ab9070d64bc7a41a400a6f8`.
+  Events are wakeups, native Git/structured proposals precede any agent work;
+  retain bounded attempts, exact head/base checks, protected evidence and
+  independent consumer verification. No remote writer, autonomous merge,
+  model inference or new secret access.
+- [FOI-O #227](https://github.com/edithatogo/foi-o/pull/227) proposes
+  scheduled/manual-only Mojo qualification; preserve all routine Python
+  controls and historical native evidence. Audit consumer interfaces and
+  remove unnecessary runtime/dependency machinery only after qualification.
+- [FOI-O #224](https://github.com/edithatogo/foi-o/pull/224) has a passing
+  Python quality/test job on the repaired exact runtime. Supply-chain
+  audit remains failing. Renovate #196 is not qualified: dependency sync
+  failed on its latest inspected CI. Resolve compatible security pins
+  without importing unqualified major updates or weakening audit gates.
+- CareOps LAI #387/#402/#403 remains an upstream candidate for deterministic
+  CI healing, bounded semantic escalation, local model role qualification
+  and repeated-candidate detection. Do not duplicate its implementation
+  or introduce unqualified writer/credential authority into FOI-O.
+  Receive and independently qualify reusable components through the
+  standards estate before opting into further capabilities.
+
+All PRs remain receiving candidates until exact hosted checks and receiving
+main verification. Neither successful scheduling nor a candidate PR implies
+that data acquisition, repair, publication or a maintenance writer is active.
 
 ### NZ2 — Batch derivation and deterministic baselines (#26, #95)
 - [ ] Run existing fyi-archive/foi-process/nlp-policy-nz integration on all
