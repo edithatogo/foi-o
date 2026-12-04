@@ -2,14 +2,14 @@
 
 ```mermaid
 flowchart TD
-  A[Inventory pinned evidence] --> NZ[NZ recover or replace payload]
+  A[Inventory pinned evidence] --> NZ[NZ freeze corpus inventory and rights partitions]
   A --> AU[Official Australian fixture packets]
   A --> CTH[Verify AU-CTH ledger candidate]
   A --> RM[Prepare public-safe release allow-list]
   NZ --> NZP[Agent advisory panel]
   NZP --> NZD{Sole maintainer approves NZ scope?}
   NZD -- No --> BLOCK[Record candidate or blocked gate]
-  NZD -- Yes --> NZEMP[Run only the bounded authorized NZ work]
+  NZD -- Yes --> NZEMP[Run all eligible authorized NZ shards]
   AU --> AUP[Agent advisory panel]
   AUP --> AUD{Sole maintainer approves official fixture scope?}
   AUD -- No --> BLOCK
@@ -44,7 +44,7 @@ flowchart TD
   RECEIPT --> END
 ```
 
-The NZ, Australian-source, AU-CTH, and release-preparation lanes may proceed in
+The prospective NZ lane uses the [corpus-first frontier plan](./nz-corpus-batch-plan.md); historical two-case authorizations remain unchanged. The NZ, Australian-source, AU-CTH, and release-preparation lanes may proceed in
 parallel. Each lane enters its own agent advisory panel and sole-maintainer
 decision; unrelated lanes do not become prerequisites by implication. A public-safe
 code, schema, documentation, synthetic-example, and provenance-metadata

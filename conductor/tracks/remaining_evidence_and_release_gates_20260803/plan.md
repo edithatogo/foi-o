@@ -1,5 +1,9 @@
 # Implementation Plan
 
+## Current NZ execution priority (2026-12-04)
+
+[NZ corpus-first frontier plan](./nz-corpus-batch-plan.md) supersedes the *prospective* one- or two-case recovery contingency for archive-wide research. Preserve prior receipts, restrictions, and pinned evidence as historical; they cannot authorize the new corpus. Freeze a complete inventory, obtain one scoped batch authorization per rights/access class, then run the eligible cohort en masse with exception accounting. Do not mark gates satisfied before exact receipts.
+
 ## Phase 0: Sole-maintainer gate governance
 
 - [x] Add the repository-wide agent-panel protocol, correct unrelated gate

@@ -2,6 +2,7 @@
 
 - [Specification](./spec.md)
 - [Implementation Plan](./plan.md)
+- [NZ corpus-first frontier plan](./nz-corpus-batch-plan.md) (prospective execution priority; historical approvals unchanged)
 - [Metadata](./metadata.json)
 - [Evidence](./evidence.jsonl)
 - [AU-CTH nine-record metadata decision bundle](../../../docs/99-au-cth-nine-record-metadata-decision-bundle-2026-08-21.md)
