@@ -75,14 +75,20 @@ class TestRegistrySchemaConformance:
 
 class TestLoaderValidationBoundaries:
     def test_missing_required_field_is_rejected(self, registry_schema: dict) -> None:
-        doc = {"registry_id": "foio.jurisdiction-regimes", "version": "1.0.0",
-               "profiles": [{k: v for k, v in _make_profile_doc().items() if k != "regime"}]}
+        doc = {
+            "registry_id": "foio.jurisdiction-regimes",
+            "version": "1.0.0",
+            "profiles": [{k: v for k, v in _make_profile_doc().items() if k != "regime"}],
+        }
         errors = list(Draft202012Validator(registry_schema).iter_errors(doc))
         assert errors
 
     def test_id_jurisdiction_mismatch_raises(self, tmp_path: Path) -> None:
-        doc = {"registry_id": "foio.jurisdiction-regimes", "version": "1.0.0",
-               "profiles": [_make_profile_doc(jurisdiction="OTHER")]}
+        doc = {
+            "registry_id": "foio.jurisdiction-regimes",
+            "version": "1.0.0",
+            "profiles": [_make_profile_doc(jurisdiction="OTHER")],
+        }
         registry = tmp_path / "reg.yaml"
         registry.write_text(yaml.safe_dump(doc), encoding="utf-8")
         schema = REPO_ROOT / DEFAULT_SCHEMA
@@ -91,20 +97,30 @@ class TestLoaderValidationBoundaries:
 
     def test_duplicate_ids_raise(self, tmp_path: Path) -> None:
         profile = _make_profile_doc()
-        doc = {"registry_id": "foio.jurisdiction-regimes", "version": "1.0.0",
-               "profiles": [profile, dict(profile)]}
+        doc = {
+            "registry_id": "foio.jurisdiction-regimes",
+            "version": "1.0.0",
+            "profiles": [profile, dict(profile)],
+        }
         registry = tmp_path / "reg.yaml"
         registry.write_text(yaml.safe_dump(doc), encoding="utf-8")
         with pytest.raises(ValueError, match="duplicate jurisdiction profile id"):
-            load_jurisdiction_regimes(registry_path=registry, schema_path=REPO_ROOT / DEFAULT_SCHEMA)
+            load_jurisdiction_regimes(
+                registry_path=registry, schema_path=REPO_ROOT / DEFAULT_SCHEMA
+            )
 
     def test_schema_violation_raises(self, tmp_path: Path) -> None:
-        doc = {"registry_id": "foio.jurisdiction-regimes", "version": "1.0.0",
-               "profiles": [_make_profile_doc(statutory_timeframe_days=0)]}
+        doc = {
+            "registry_id": "foio.jurisdiction-regimes",
+            "version": "1.0.0",
+            "profiles": [_make_profile_doc(statutory_timeframe_days=0)],
+        }
         registry = tmp_path / "reg.yaml"
         registry.write_text(yaml.safe_dump(doc), encoding="utf-8")
         with pytest.raises(ValueError, match="failed schema validation"):
-            load_jurisdiction_regimes(registry_path=registry, schema_path=REPO_ROOT / DEFAULT_SCHEMA)
+            load_jurisdiction_regimes(
+                registry_path=registry, schema_path=REPO_ROOT / DEFAULT_SCHEMA
+            )
 
     def test_loader_is_cached(self) -> None:
         assert load_jurisdiction_regimes() is load_jurisdiction_regimes()
