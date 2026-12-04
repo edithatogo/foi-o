@@ -70,8 +70,8 @@
   `edithatogo/fyi-archive` remain valid as historical records and must not be
   rewritten. New cross-repo dependencies and coordination entries point to
   `edithatogo/fyi-cli`.
-- Hugging Face repositories `edithatogo/fyi-archive-nz` (public metadata) and
-  `edithatogo/fyi-archive-nz-private-evidence` (private evidence) are the starting
+- Hugging Face repositories `edithatogo/fyi-archive-nz` (public repository) and
+  the separately inventoried private evidence repository are the starting
   corpus inventory targets, not proof of completeness or permission to process.
   See the [NZ corpus-first plan](./tracks/remaining_evidence_and_release_gates_20260803/nz-corpus-batch-plan.md).
 - TOML formatting/checking: taplo.

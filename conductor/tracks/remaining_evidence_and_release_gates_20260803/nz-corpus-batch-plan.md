@@ -20,10 +20,10 @@ Read-only Hugging Face metadata observed 2026-12-04:
 - Public `edithatogo/fyi-archive-nz`, revision
   `a4a99a76fa1059ef8512d216c98b4009912eb426`, reported repository size
   31,007,638 bytes.
-- Private `edithatogo/fyi-archive-nz-private-evidence`, revision
-  `de16e11a956d35cbdf563741516028740945f499`, reported size 23,521,277 bytes.
+- An existing private evidence repository was observed. Record its exact
+  identifier, revision and size only in the restricted execution manifest.
 - Previous verified July manifest contained 33,217 records with null licence
-  fields. Those counts are historical, not current coverage. The two current
+  fields. Those counts are historical, not current coverage. The observed
   repository metadata records do not establish document/attachment coverage,
   permission, rights or lawful processing; the Viewer inventory request was
   rate-limited. Do not fetch or expose private contents in public CI.
