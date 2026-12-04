@@ -36,14 +36,14 @@ changes materially.
 
 | Artefact class | Count |
 | --- | ---:|
-| JSON Schema files | 207 |
+| JSON Schema files | 208 |
 | Example files | 290 |
 | Documentation files | 115 |
 | OWL ontology files | 1 |
 | SHACL files | 1 |
 | SKOS vocabulary files | 4 |
 | Mapping files | 6 |
-| Python test modules | 198 |
+| Python test modules | 199 |
 
 ## Semantic Snapshot
 
