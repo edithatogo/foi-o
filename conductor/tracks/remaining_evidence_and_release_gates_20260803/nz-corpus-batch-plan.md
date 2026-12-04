@@ -177,8 +177,9 @@ Daily HF synchronization is active; [run 47151587940](https://github.com/edithat
 verified 33,217 records, zero materialised records, no added/updated/removed
 rows, and the existing public manifest digest. The controller
 [run 47285064146](https://github.com/edithatogo/fyi-archive/actions/runs/47285064146)
-reported 33,244 captured records and zero pending batches; it did not
-dispatch more work because workers were considered active. The 27-record
+reported 33,244 captured records and zero pending batches. Its exact logs
+show cap=0 (daytime), active workers=0, next_id=250001, and the incorrect
+blocked_by_active_workers flag. This is a closed window, not a stale worker. The 27-record
 difference is between counters, not a verified missing-ID list.
 The monthly [publication run 46750506324](https://github.com/edithatogo/fyi-archive/actions/runs/46750506324)
 failed before any publication: no retained merged manifests could be downloaded.
@@ -220,6 +221,48 @@ or overwrite the public manifest using incomplete data.
 All PRs remain receiving candidates until exact hosted checks and receiving
 main verification. Neither successful scheduling nor a candidate PR implies
 that data acquisition, repair, publication or a maintenance writer is active.
+
+#### NZ1 incident chronology and next implementation receipts
+
+- 2026-08-30: the archive's [raw retention incident](https://github.com/edithatogo/fyi-archive/blob/0e656465c39cc8d48accbb4746ec298d7329ad46/conductor/tracks/nz_hf_automation_recovery_20260830/raw-retention-review.md)
+  recorded queue credit despite omitted raw objects. Subsequent retention
+  was verified against temporary artifacts, not durable storage.
+- 2026-09-01: [monthly publication succeeded](https://github.com/edithatogo/fyi-archive/actions/runs/33488701104).
+  The public Hub history records one raw package deposited on 12 September.
+  Later card refreshes are not evidence of source acquisition.
+- 2026-10-01 and 2026-11-01: [October](https://github.com/edithatogo/fyi-archive/actions/runs/36848188458)
+  and [November](https://github.com/edithatogo/fyi-archive/actions/runs/41298371645)
+  monthly publication correctly refused 205 and 200 row partial replacements
+  against the existing 33,217-row snapshot. December failed earlier on
+  unavailable retained artifacts.
+- [Archive #468](https://github.com/edithatogo/fyi-archive/pull/468)
+  separates local mirror verification and actual source discovery, preserves
+  source cursor, guards existing Hub identities, and reports the closed
+  dispatch window separately from real worker capacity. No acquisition
+  expansion. [Archive #467](https://github.com/edithatogo/fyi-archive/pull/467)
+  now includes an offline additive candidate union in the existing manifest
+  CLI; exact baseline retained, conflicting/cross-source/synthetic rows
+  refused. It does not automatically publish or recover expired bytes.
+- [fyi-cli #536](https://github.com/edithatogo/fyi-cli/pull/536) prioritizes
+  the existing #309 source-boundary track, qualified Rust resource/CDX/replay
+  and event receipt paths, and bounded discovery with explicit observations.
+  The release-pinned legacy adapter remains until exact shadow parity.
+- [repository-standards #278](https://github.com/edithatogo/repository-standards/pull/278)
+  proposes an F07/F03 extension for outcome rather than job success,
+  artifact expiry/readback, lease truth, cross-repo pin drift, coverage and
+  deterministic repair. Reuse the central collector, not a second estate
+  scanner; CareOps LAI remains unqualified.
+- Receiving next: verify private sealed queue revision and bytes before
+  acquiring a lease, bind the controller to the queue digest (not count
+  alone), verify batch raw inventory and independent durable readback before
+  credit. The current worker still reads a temporary GitHub artifact and
+  uses a direct curl preflight; replace source-facing paths only with
+  qualified fyi-cli commands. Never use a new source call just to prove a
+  previously recorded result. Preserve the existing source scope/pacing,
+  storage rights, and explicit cutover gate.
+
+All changes are candidate PRs; checks, actual receiving main, complete source
+discovery and durable corpus rights/coverage are still outstanding.
 
 ### NZ2 — Batch derivation and deterministic baselines (#26, #95)
 - [ ] Run existing fyi-archive/foi-process/nlp-policy-nz integration on all
