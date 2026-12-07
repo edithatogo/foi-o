@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_SecurityLockQualification" targetNamespace="https://github.com/edithatogo/foi-o/qualification">
+  <bpmn:process id="SecurityLockQualification" name="Qualification-only security lock candidate" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Exact candidate and observed audit"/>
+    <bpmn:task id="Resolve" name="Resolve named security candidates"/>
+    <bpmn:exclusiveGateway id="Resolved" name="Lock resolved and inputs unchanged?" default="ResolveFailed"/>
+    <bpmn:task id="Sync" name="Retain lock digests and sync locked candidate"/>
+    <bpmn:task id="Audit" name="Audit installed CI dependency scope"/>
+    <bpmn:task id="Retain" name="Retain candidate and audit evidence"/>
+    <bpmn:exclusiveGateway id="AuditPassed" name="Audit passed?" default="AuditFailed"/>
+    <bpmn:endEvent id="Hold" name="Hold unresolved candidate"/>
+    <bpmn:endEvent id="Review" name="Separate reviewed implementation qualification required"/>
+    <bpmn:sequenceFlow id="S1" sourceRef="Start" targetRef="Resolve"/>
+    <bpmn:sequenceFlow id="S2" sourceRef="Resolve" targetRef="Resolved"/>
+    <bpmn:sequenceFlow id="ResolveFailed" sourceRef="Resolved" targetRef="Hold"/>
+    <bpmn:sequenceFlow id="ResolveOk" sourceRef="Resolved" targetRef="Sync"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">resolution and invariant checks pass</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="S3" sourceRef="Sync" targetRef="Audit"/>
+    <bpmn:sequenceFlow id="S4" sourceRef="Audit" targetRef="Retain"/>
+    <bpmn:sequenceFlow id="S5" sourceRef="Retain" targetRef="AuditPassed"/>
+    <bpmn:sequenceFlow id="AuditFailed" sourceRef="AuditPassed" targetRef="Hold"/>
+    <bpmn:sequenceFlow id="AuditOk" sourceRef="AuditPassed" targetRef="Review"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">audit exits zero</bpmn:conditionExpression></bpmn:sequenceFlow>
+  </bpmn:process>
+</bpmn:definitions>

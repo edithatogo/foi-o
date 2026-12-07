@@ -1,0 +1,77 @@
+name: Temporary security lock qualification
+# Qualification-only branch: do not integrate this workflow into main.
+on:
+  pull_request:
+    branches: ['repair/ci-baseline-20261204']
+    paths: ['.github/workflows/security-lock-qualification.yml']
+permissions:
+  contents: read
+concurrency:
+  group: security-lock-candidate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  resolve:
+    name: Generate and audit candidate lock (no writes)
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'qualification/security-lock-20261207'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14.5'
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          version: '0.11.8'
+          enable-cache: false
+      - name: Resolve only named advisory candidates and retain exact bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          out="$RUNNER_TEMP/security-lock-candidate"
+          mkdir -p "$out"
+          {
+            git rev-parse HEAD
+            git rev-parse HEAD^{tree}
+            python --version
+            uv --version
+            sha256sum pyproject.toml uv.lock pixi.toml pixi.lock
+          } > "$out/source.txt"
+          uv lock --python 3.14.5 \
+            --upgrade-package 'authlib>=1.9.1,<2' \
+            --upgrade-package 'certifi>=2026.10.18' \
+            --upgrade-package 'dnspython>=2.9.2,<3' \
+            --upgrade-package 'fastmcp>=3.4.10,<4' \
+            --upgrade-package 'fastmcp-slim>=3.4.10,<4' \
+            --upgrade-package 'filelock>=4.2.1,<5' \
+            --upgrade-package 'joserfc>=1.7.6,<2' \
+            --upgrade-package 'mcp>=1.30.0,<2' \
+            --upgrade-package 'msgpack>=1.2.3,<2' \
+            --upgrade-package 'opentelemetry-api>=1.45.2,<2' \
+            --upgrade-package 'pyjwt>=2.15.0,<3' \
+            --upgrade-package 'urllib3>=2.8.0,<3' \
+            --upgrade-package 'virtualenv>=21.14.10,<22' \
+            --upgrade-package 'zizmor>=1.28.0,<2'
+          uv lock --check
+          git diff --exit-code -- pyproject.toml pixi.toml pixi.lock
+          cp uv.lock "$out/uv.lock"
+          git diff --no-ext-diff --binary -- uv.lock > "$out/uv.lock.patch"
+          (cd "$out" && sha256sum uv.lock uv.lock.patch source.txt > SHA256SUMS)
+      - name: Install exact candidate and audit existing CI dependency scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv sync --locked --extra dev --extra analytics --extra max --extra mcp --extra rdf
+          uv pip install --python .venv/bin/python 'pip>=26.2'
+          uv run --locked --no-sync pip-audit --format json --output "$RUNNER_TEMP/security-lock-candidate/pip-audit.json"
+      - name: Retain candidate and audit receipts even on failure
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: security-lock-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/security-lock-candidate/
+          if-no-files-found: error
+          retention-days: 14
