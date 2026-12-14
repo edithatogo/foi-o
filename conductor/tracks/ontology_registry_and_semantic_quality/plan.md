@@ -10,7 +10,8 @@
 
 - [x] Make SHACL success require constraint validation; retain explicit parse-only API/CLI mode.
 - [x] Verify missing-validator, conforming/nonconforming RDF and CLI exit-code examples; record runtime and hosted-check limits in `shacl-assurance-2026-12-14.md`.
-- [ ] Observe the existing hosted RDF-enabled CI for the corrective PR; no merge is part of this task.
+- [x] Reconcile the corrective branch with the received security/runtime prerequisite from #229 and refresh the live inventory for its additional test module; see the 2026-12-15 integration section in `shacl-assurance-2026-12-14.md`.
+- [ ] Observe the existing hosted RDF-enabled CI for the corrective PR.
 
 Scope: existing Python/RDFLib/pySHACL adapter, linked issue #74. This correction
 does not change shapes, ontology meaning, certification or legal conclusions.

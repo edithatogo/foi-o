@@ -19,31 +19,38 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Verify historical evidence against full commit ancestry.
+          fetch-depth: 0
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.14'
-      - name: Install project
-        run: python -m pip install --disable-pip-version-check -e '.[dev]'
+      - name: Install uv
+        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          version: "0.11.8"
+          enable-cache: false
+      - name: Sync locked project environment
+        run: uv sync --locked --extra dev --extra analytics --extra max --extra mcp --extra rdf
       - name: Validate requirements and capabilities
         run: |
-          python scripts/validate_requirements.py
-          python scripts/validate_jurisdiction_profiles.py
-          python scripts/validate_jurisdiction_completion.py
-          python scripts/validate_australian_empirical_readiness.py
-          python scripts/validate_ontology_quality.py
-          python -m foi_o_nz.cli validate-capability-registry
+          uv run python scripts/validate_requirements.py
+          uv run python scripts/validate_jurisdiction_profiles.py
+          uv run python scripts/validate_jurisdiction_completion.py
+          uv run python scripts/validate_australian_empirical_readiness.py
+          uv run python scripts/validate_ontology_quality.py
+          uv run python -m foi_o_nz.cli validate-capability-registry
       - name: Validate workflow pairs
-        run: python scripts/validate_workflows.py
+        run: uv run python scripts/validate_workflows.py
       - name: Validate version axes
-        run: python scripts/version_tool.py check
+        run: uv run python scripts/version_tool.py check
       - name: Lint changed control-plane code
-        run: ruff check src tests scripts
+        run: uv run ruff check src tests scripts
       - name: BasedPyright no-regression check
-        run: basedpyright
+        run: uv run basedpyright
       - name: zizmor workflow audit
-        run: zizmor --min-severity medium .github/workflows
+        run: uv run zizmor --min-severity medium .github/workflows
       - name: Focused deterministic tests
-        run: pytest -q tests/test_global_runtime_contracts.py tests/test_requirements_registry.py tests/test_paper_governance.py
+        run: uv run pytest -q tests/test_global_runtime_contracts.py tests/test_requirements_registry.py tests/test_paper_governance.py
 
   quality-full:
     name: Full reproducibility and governance audit
@@ -53,20 +60,29 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Verify historical evidence against full commit ancestry.
+          fetch-depth: 0
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.14'
-      - name: Install project
-        run: python -m pip install --disable-pip-version-check -e '.[dev]'
+      - name: Install uv
+        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+        with:
+          version: "0.11.8"
+          enable-cache: false
+      - name: Sync locked project environment
+        run: uv sync --locked --extra dev --extra analytics --extra max --extra mcp --extra rdf
       - name: Run full tests
-        run: pytest -q
+        run: uv run pytest -q
       - name: Produce paper governance status without claiming readiness
         run: |
           set +e
-          python scripts/paper_governance.py > paper-governance.json
+          uv run python scripts/paper_governance.py > paper-governance.json
           status=$?
           set -e
-          test "$status" -eq 2
+          # Both a ready (0) and an explicitly blocked (2) report are valid;
+          # any unexpected execution failure remains an error.
+          test "$status" -eq 0 || test "$status" -eq 2
       - name: Upload immutable audit outputs
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

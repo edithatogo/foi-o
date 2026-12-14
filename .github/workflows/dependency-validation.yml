@@ -62,7 +62,7 @@ jobs:
         run: uv lock --resolution lowest-direct
       - name: Sync and run fast suite
         run: |
-          uv sync --extra dev --extra analytics --extra rdf
+          uv sync --extra dev --extra analytics --extra max --extra mcp --extra rdf
           uv run pytest -q -n 4 --dist worksteal \
             --ignore=tests/test_bounded_pilot_attachment_alternative_text_method.py \
             --ignore=tests/test_bounded_pilot_attachment_text_method.py

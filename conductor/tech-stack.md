@@ -11,7 +11,8 @@
 - Build backend: Hatchling.
 - Package layout: `src/foi_o_nz`.
 - CLI entry points: `foi-o-nz` and `foionz`, implemented with Typer and Rich.
-- Core runtime libraries include Pydantic, pydantic-settings, jsonschema, PyYAML, RDFLib, Loguru, orjson, and msgspec.
+- Core runtime libraries include Pydantic, pydantic-settings, jsonschema, PyYAML, RDFLib, Loguru, meteorjson, and msgspec.
+- JSON uses the directly imported, security-patched `meteorjson` fork while preserving existing serialized bytes and content hashes. Its upstream support ends on 2027-05-31; a separately versioned long-term encoder migration is required before then. The standard-library fallback remains available when the optional native wheel is unavailable. No `orjson` import hook or compatibility extra is installed.
 
 ## Optional Python Capabilities
 

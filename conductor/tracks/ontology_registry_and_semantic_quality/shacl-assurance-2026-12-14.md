@@ -65,10 +65,37 @@ Existing `.github/workflows/ci.yml` already installs the `rdf` extra, runs the
 test suite and invokes strict `validate-shacl` in its smoke pipeline. The
 corrective PR will use that hosted gate; no overlapping dependency/CI changes
 from #224 or #229 are included. Full repository, Mojo/MAX and hosted validation
-are not inferred from the focused local result. The PR remains unmerged.
+are not inferred from the focused local result. At this initial 2026-12-14
+qualification snapshot, the PR remained unmerged.
 
 For manual inspection, run the strict command against a graph missing a shape's
 required property and observe exit 1 with `conforms: false`. Repeat with
 `--parse-only` and observe syntax success with `conforms: null`. In an
 environment without the `rdf` extra, the strict command must exit 1 with
 `mode: pyshacl_unavailable`.
+
+## Receiving-base integration (2026-12-15)
+
+The prerequisite [PR #229](https://github.com/edithatogo/foi-o/pull/229) was received
+at `4f81d7c14caf49fb9d297dc4075747cec290105d` after its ordinary
+[CI](https://github.com/edithatogo/foi-o/actions/runs/49313839006), programme and
+privacy checks passed. The corrective branch was reconciled locally as a normal
+two-parent merge of its existing head
+`daa829249ecf79558420a0fa8410c2337e1b7ad7` and that actual receiving commit.
+The shared CLI merged without conflict and retains the received meteorjson
+dependency diagnostic alongside strict SHACL and explicit parse-only handling.
+
+The initial runtime, lock hash and outcomes above remain historical evidence.
+This integration check instead used CPython 3.14.5 with the received frozen
+`dev`, `analytics`, `max`, `mcp` and `rdf` dependency environment. The inherited
+uv lock SHA-256 is
+`584da9114a6ac811efb68811e99d3b5d0f7048802113198930710a46033021b4`.
+
+The three SHACL/schema test modules plus `tests/test_ontology_maturation_plan.py`
+passed **22 tests**, with **100% statement and branch coverage** for the SHACL
+adapter. Focused Ruff lint/format, ty and BasedPyright checks passed. The live
+coverage-matrix and generated maturation example now count **201 Python test
+modules**, including the new SHACL regression module; their drift assertions
+are retained. RDFS inference and certification shapes retain their original
+content. Exact-head hosted qualification of this corrective PR is a separate
+receiving gate and was pending at this local integration snapshot.
