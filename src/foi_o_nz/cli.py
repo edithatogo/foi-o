@@ -781,9 +781,15 @@ def export_jsonld_context(
 def validate_shacl(
     data_graph: Annotated[Path, typer.Argument(help="Data graph RDF file")],
     shapes_graph: Annotated[Path, typer.Option("--shapes", help="SHACL shapes graph")],
+    parse_only: Annotated[
+        bool,
+        typer.Option(
+            "--parse-only", help="Check RDF syntax only; do not evaluate SHACL constraints"
+        ),
+    ] = False,
 ) -> None:
-    """Validate RDF with SHACL when pySHACL is installed, else parse-only."""
-    result = validate_with_shacl(data_graph, shapes_graph)
+    """Validate RDF with SHACL; missing pySHACL fails unless --parse-only is requested."""
+    result = validate_with_shacl(data_graph, shapes_graph, parse_only=parse_only)
     console.print_json(json.dumps(result))
     if not result["ok"]:
         raise typer.Exit(code=1)

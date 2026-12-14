@@ -259,6 +259,16 @@ uv run foi-o-nz evaluate-agent-action data/processed/action.map-state.json
 uv run foi-o-nz mcp-server
 ```
 
+`validate-shacl` requires pySHACL from the `rdf` extra (`uv sync --extra rdf`).
+It exits with status 1 when the validator is unavailable or the graph does not
+conform. For an explicit syntax-only check, add `--parse-only`; the Python API
+equivalent is `validate_with_shacl(data, shapes, parse_only=True)`. This replaces
+the former automatic parse-only fallback. Syntax-only success reports
+`mode: "parse_only"` and `conforms: null`; it is not SHACL assurance. A full
+result reports `mode: "pyshacl"` and Boolean `conforms`. Conformance concerns
+the supplied graph and shapes, not the truth of extracted evidence or a legal
+conclusion.
+
 `build-lancedb`, LanceDB-backed search, and `mcp-server` require optional extras.
 The default embedding provider is a deterministic feature-hashing baseline for
 reproducible local tests; it is not a semantic model. `prepare-local-extraction`
@@ -327,7 +337,7 @@ foi-o-nz/
 | RDF exporter | Implemented | Converts request/event JSONL into Turtle/JSON-LD-compatible RDF via RDFLib. |
 | Analytics bridge | Implemented | Optional Polars/DuckDB outputs, DuckDB bootstrap SQL, and summaries. |
 | Mojo kernel | Experimental | Native state mapping, machine-working-day checks, and human-certification guard functions. |
-| Ontology/SKOS/SHACL | Implemented | FOIO namespace, OWL/SKOS terms, SHACL safety profiles, semantic export alignment, and pySHACL/degraded-mode validation. |
+| Ontology/SKOS/SHACL | Implemented | FOIO namespace, OWL/SKOS terms, SHACL safety profiles, semantic export alignment, strict pySHACL validation, and explicit syntax-only checks. |
 | MCP server | Experimental | Optional FastMCP server exposing state mapping, validation, and quality-gate tools only. |
 | Text chunks | Implemented | Creates deterministic request/event chunks for vector indexing and agent context windows. |
 | Tamper-evident ledgers | Implemented | SHA-256 JSON canonicalisation and hash chaining for request/event/chunk/embedding streams. |
