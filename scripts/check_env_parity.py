@@ -24,7 +24,7 @@ CORE_PYPI_DEPS = {
     "typer",
     "rich",
     "loguru",
-    "orjson",
+    "meteorjson",
     "msgspec",
     "defusedxml",
     "polars",

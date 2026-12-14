@@ -128,7 +128,7 @@ def doctor() -> None:
 
     checks = {
         "python-package": True,
-        "orjson": importlib.util.find_spec("orjson") is not None,
+        "meteorjson": importlib.util.find_spec("meteorjson") is not None,
         "msgspec": importlib.util.find_spec("msgspec") is not None,
         "polars": importlib.util.find_spec("polars") is not None,
         "duckdb": importlib.util.find_spec("duckdb") is not None,
