@@ -18,11 +18,13 @@ def test_compare_committed_schemas() -> None:
     assert isinstance(result["findings"], list)
 
 
-def test_validate_with_shacl_parse_only_or_full(tmp_path: Path) -> None:
+def test_validate_with_shacl_explicit_parse_only(tmp_path: Path) -> None:
     data = tmp_path / "data.ttl"
     shapes = tmp_path / "shapes.ttl"
     data.write_text("@prefix ex: <http://example/> . ex:s ex:p ex:o .\n", encoding="utf-8")
     shapes.write_text("@prefix sh: <http://www.w3.org/ns/shacl#> .\n", encoding="utf-8")
-    result = validate_with_shacl(data, shapes)
+    result = validate_with_shacl(data, shapes, parse_only=True)
     assert result["ok"] is True
+    assert result["conforms"] is None
+    assert result["mode"] == "parse_only"
     assert result["data_triples"] == 1

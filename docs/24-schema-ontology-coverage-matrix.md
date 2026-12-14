@@ -43,7 +43,7 @@ when files in the listed artefact classes are added or removed.
 | SHACL files | 1 |
 | SKOS vocabulary files | 4 |
 | Mapping files | 6 |
-| Python test modules | 200 |
+| Python test modules | 201 |
 
 ## Semantic Snapshot
 

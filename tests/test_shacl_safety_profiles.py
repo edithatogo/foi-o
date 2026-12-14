@@ -35,6 +35,7 @@ foio:event-1
 
     assert result["mode"] == "pyshacl"
     assert result["ok"] is True, result["report_text"]
+    assert result["conforms"] is True
 
 
 def test_process_event_without_evidence_fails_shacl(tmp_path: Path) -> None:
@@ -96,9 +97,7 @@ foio:dataset-1 a foio:DatasetPublication .
     assert "Dataset publications should carry caveats" in result["report_text"]
 
 
-def test_shacl_validation_degrades_to_parse_only_without_pyshacl(
-    tmp_path: Path, monkeypatch
-) -> None:
+def test_shacl_validation_fails_closed_without_pyshacl(tmp_path: Path, monkeypatch) -> None:
     data = _write_graph(
         tmp_path,
         """
@@ -119,13 +118,14 @@ foio:event-1
         level: int = 0,
     ) -> Any:
         if name == "pyshacl":
-            raise ModuleNotFoundError("pyshacl")
+            raise ModuleNotFoundError("pyshacl", name="pyshacl")
         return real_import(name, globals, locals, fromlist, level)
 
     monkeypatch.setattr(builtins, "__import__", missing_pyshacl)
 
     result = validate_with_shacl(data, SHAPES)
 
-    assert result["ok"] is True
-    assert result["mode"] == "parse_only_pyshacl_not_installed"
-    assert result["warning"] == "install pyshacl for full SHACL constraint validation"
+    assert result["ok"] is False
+    assert result["conforms"] is None
+    assert result["mode"] == "pyshacl_unavailable"
+    assert "--extra rdf" in result["warning"]
