@@ -27,7 +27,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
-          version: "0.11.8"
+          version: "0.14.0"
           enable-cache: false
       - name: Sync locked project environment
         run: uv sync --locked --extra dev --extra analytics --extra max --extra mcp --extra rdf
@@ -68,7 +68,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
         with:
-          version: "0.11.8"
+          version: "0.14.0"
           enable-cache: false
       - name: Sync locked project environment
         run: uv sync --locked --extra dev --extra analytics --extra max --extra mcp --extra rdf
