@@ -27,8 +27,11 @@ FOI-O NZ owns the process/event ontology, JSON Schemas, SKOS vocabularies, SHACL
 The project is not an autonomous FOI decision system. Its purpose is to help
 agents and software systems draft, validate, route, summarise, and flag process
 evidence while preserving hard human certification boundaries. Capture and
-immutable archival belong to `fyi-cli` and `fyi-archive`; replay/OCEL belongs to
-`foi-process`; source packs and programme conformance remain sibling concerns.
+immutable archival belong to `fyi-cli` and `fyi-archive` (ownership cutover to be
+verified under #195); replay/OCEL belongs to `foi-process`; source packs and
+programme conformance remain sibling concerns. The NZ implementation priority
+is an immutable rights-partitioned corpus, local batch analysis, and independent
+empirical qualification, not further per-case workflow scaffolding.
 
 ## Current Capabilities
 
