@@ -37,7 +37,7 @@ jobs:
           python-version: "3.14"
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: "0.11.8"
+          version: "0.14.0"
           enable-cache: false
       - name: Re-resolve lockfile to latest compatible versions
         run: uv lock --upgrade
@@ -66,7 +66,7 @@ jobs:
           python-version: "3.14"
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: "0.11.8"
+          version: "0.14.0"
           enable-cache: false
       - name: Resolve direct dependencies at declared minimums
         run: uv lock --resolution lowest-direct
