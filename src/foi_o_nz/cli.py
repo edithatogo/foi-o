@@ -839,7 +839,11 @@ def chunk_jsonl_command(
     if kind not in {"request", "event"}:
         console.print("kind must be 'request' or 'event'", style="red")
         raise typer.Exit(code=2)
-    result = chunk_jsonl(input, output, kind=cast("Literal['request', 'event']", kind))
+    result = chunk_jsonl(
+        input,
+        output,
+        kind=cast("Literal['request', 'event']", kind),  # ty: ignore[redundant-cast]
+    )
     console.print_json(json.dumps(result))
 
 
@@ -1058,7 +1062,7 @@ def export_graph_command(
         events_jsonl=events_jsonl,
         chunks_jsonl=chunks_jsonl,
         risks_jsonl=risks_jsonl,
-        fmt=cast("GraphFormat", fmt),
+        fmt=cast("GraphFormat", fmt),  # ty: ignore[redundant-cast]
     )
     console.print_json(json.dumps(result))
 
@@ -1101,7 +1105,7 @@ def sample_goldset_command(
         input,
         output,
         manifest_output,
-        kind=cast("RecordKind", kind),
+        kind=cast("RecordKind", kind),  # ty: ignore[redundant-cast]
         limit=limit,
         seed=seed,
         per_stratum=per_stratum,
@@ -1121,7 +1125,11 @@ def export_annotation_tasks_command(
     if fmt not in {"foio", "label-studio"}:
         console.print("format must be 'foio' or 'label-studio'", style="red")
         raise typer.Exit(code=2)
-    result = write_annotation_tasks(review_queue_jsonl, output, fmt=cast("AnnotationFormat", fmt))
+    result = write_annotation_tasks(
+        review_queue_jsonl,
+        output,
+        fmt=cast("AnnotationFormat", fmt),  # ty: ignore[redundant-cast]
+    )
     console.print_json(json.dumps(result))
 
 
