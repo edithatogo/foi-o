@@ -304,6 +304,6 @@ strict = [
 baselineFile = "basedpyright-baseline.json"
 
 [tool.ty.rules]
-unresolved-import = "error"
-unresolved-attribute = "error"
+import-not-found = "error"
+missing-attribute = "error"
 invalid-assignment = "error"
