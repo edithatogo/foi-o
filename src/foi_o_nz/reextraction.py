@@ -154,7 +154,9 @@ def build_governed_reextraction_packet(
         for blocker in blockers
         if blocker in {"independent_annotation_pending", "synthetic_fixture_only"}
     )
-    comparison_blockers = cast("tuple[ComparisonBlocker, ...]", comparison_blockers)
+    comparison_blockers = cast(  # ty: ignore[redundant-cast]
+        "tuple[ComparisonBlocker, ...]", comparison_blockers
+    )
     unresolved_input_blockers = sorted(set(blockers) - set(comparison_blockers))
     _require_packet(
         not unresolved_input_blockers,
