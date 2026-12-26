@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "scope": "candidate-only dependency-security resolution; not implementation acceptance",
+  "observed_on": "2026-12-07",
+  "base_main": "2c49854530f510ee4440734a00f295b60776ec2f",
+  "ci_repair_pr": 224,
+  "ci_repair_head": "bf01671fa229e006a981acf280d127077e758b44",
+  "qualification_pr": 228,
+  "qualification_head": "f9001daa3a6d40b487d98b26574ed78c92b6ec90",
+  "executed_merge_ref": "098a4815ca567b91ad36828f7d321a9c3dc461bb",
+  "run_id": 47751765937,
+  "job_id": 146405994508,
+  "runtime": {
+    "runner": "ubuntu-24.04",
+    "python": "3.14.5",
+    "uv": "0.11.8"
+  },
+  "artifact": {
+    "id": 16030078391,
+    "name": "security-lock-candidate-47751765937-1",
+    "sha256": "9035e0d64b3558b16cbb16082ce9af4d1b3122642ce7230479d9fa1ce3dff0ad",
+    "size_bytes": 148550,
+    "independently_downloaded": true,
+    "internal_checksums_verified": true
+  },
+  "input": {
+    "lock_sha256": "8b86c88c7dd37d3ff8ebe04b41bdec4b23738e2374fdf3cb1fdef5b17dbe50ec",
+    "lock_git_blob": "10b0f2e3fc8db7f2890794547605789c78c02f67",
+    "pyproject_sha256": "af446fd83f361ae7d20e9e398be3b14cd771695ae4bc1fb974108bc5b6cee602",
+    "pixi_toml_sha256": "b61eb5778bef770fca409e88bad11221535d0bfad12d333eb1252f0f16c1d0ac",
+    "pixi_lock_sha256": "c3634abea591f768439a129b835dd91451c02a7f80972230df3df7e4099d3baa"
+  },
+  "output": {
+    "lock_sha256": "3c829d37bff05710d4f9825feb7bbd27210f09c7d5de1a21d91fcf28b1ba7c64",
+    "lock_git_blob": "0eb6c9a7aa4d207ed7ea97c2024c3e9415fdcb93",
+    "lock_bytes": 440729,
+    "patch_sha256": "e48c3e8d20b9316183623963eb0b5aa3ddc63282a64b2a27f7fb28a3b87a1620",
+    "package_records_before": 185,
+    "package_records_after": 185,
+    "package_names_added": 0,
+    "package_names_removed": 0,
+    "changed_versions": [
+      {
+        "name": "authlib",
+        "from": "1.7.2",
+        "to": "1.9.11"
+      },
+      {
+        "name": "certifi",
+        "from": "2026.6.17",
+        "to": "2026.11.20"
+      },
+      {
+        "name": "dnspython",
+        "from": "2.8.0",
+        "to": "2.9.2"
+      },
+      {
+        "name": "fastmcp",
+        "from": "3.4.4",
+        "to": "3.4.13"
+      },
+      {
+        "name": "fastmcp-slim",
+        "from": "3.4.4",
+        "to": "3.4.13"
+      },
+      {
+        "name": "filelock",
+        "from": "3.29.7",
+        "to": "4.3.3"
+      },
+      {
+        "name": "joserfc",
+        "from": "1.7.3",
+        "to": "1.8.0"
+      },
+      {
+        "name": "mcp",
+        "from": "1.28.1",
+        "to": "1.30.0"
+      },
+      {
+        "name": "msgpack",
+        "from": "1.2.1",
+        "to": "1.2.4"
+      },
+      {
+        "name": "opentelemetry-api",
+        "from": "1.43.0",
+        "to": "1.46.1"
+      },
+      {
+        "name": "packaging",
+        "from": "26.2",
+        "to": "26.4"
+      },
+      {
+        "name": "pyjwt",
+        "from": "2.13.0",
+        "to": "2.15.1"
+      },
+      {
+        "name": "python-discovery",
+        "from": "1.4.4",
+        "to": "1.9.10"
+      },
+      {
+        "name": "urllib3",
+        "from": "2.7.0",
+        "to": "2.8.0"
+      },
+      {
+        "name": "virtualenv",
+        "from": "21.6.1",
+        "to": "21.16.0"
+      },
+      {
+        "name": "zizmor",
+        "from": "1.27.0",
+        "to": "1.33.1"
+      }
+    ],
+    "dependencies_changed_for": [
+      "python-discovery",
+      "virtualenv"
+    ],
+    "top_level_lock_metadata_equal": true
+  },
+  "audit": {
+    "previous_report_rows": 75,
+    "previous_packages": 13,
+    "candidate_dependency_records": 162,
+    "candidate_vulnerability_rows": 0,
+    "skipped_first_party": [
+      "foi-o-nz 0.8.1 (not found on PyPI)"
+    ],
+    "coverage_scope": "installed existing CI extras dev analytics max mcp rdf; not all optional experiments or Pixi"
+  },
+  "status": {
+    "native_resolve": "pass",
+    "locked_sync": "pass",
+    "pip_audit": "pass",
+    "full_existing_ci": "pending",
+    "pixi_parity": "pending",
+    "release": "not_authorised",
+    "receiving_main": "pending"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "fixture_kind": "synthetic_legacy_serialization_compatibility",
+  "producer": {
+    "source_head": "560f08f2c5325f0559bb6659058416e878807acd",
+    "python": "3.14.5",
+    "serializer": "orjson",
+    "serializer_version": "3.11.9"
+  },
+  "record": {
+    "event_id": "fixture:event:1",
+    "label": "Māori Ω 😀",
+    "score": 1e-05,
+    "weights": [
+      1e-07,
+      1e+16,
+      -0.0
+    ],
+    "observed_at": "2026-12-14T00:00:00+00:00"
+  },
+  "record_json": "{\"event_id\":\"fixture:event:1\",\"label\":\"Māori Ω 😀\",\"observed_at\":\"2026-12-14T00:00:00+00:00\",\"score\":0.00001,\"weights\":[1e-7,1e+16,-0.0]}",
+  "record_bytes_hex": "7b226576656e745f6964223a22666978747572653a6576656e743a31222c226c6162656c223a224dc4816f726920cea920f09f9880222c226f627365727665645f6174223a22323032362d31322d31345430303a30303a30302b30303a3030222c2273636f7265223a302e30303030312c2277656967687473223a5b31652d372c31652b31362c2d302e305d7d",
+  "source_jsonl": "{\"event_id\":\"fixture:event:1\",\"label\":\"Māori Ω 😀\",\"observed_at\":\"2026-12-14T00:00:00+00:00\",\"score\":0.00001,\"weights\":[1e-7,1e+16,-0.0]}\n",
+  "ledger_jsonl": "{\"algorithm\":\"sha256-json-c14n-v1\",\"generated_at\":\"2026-12-14T00:00:00Z\",\"ledger_hash\":\"a8855ebc4e38fb07df3b28e420a11d39c53cf2e5fe58b352a5823df7eea9574a\",\"previous_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"record_id\":\"fixture:event:1\",\"record_sha256\":\"1e9b30684a3ee7e2ffacfa4ed5b9a3363330f320e7bfb2038e66eecb84529365\",\"record_type\":\"event\",\"schema_version\":\"foi-o-nz.ledger.v0.1.0\",\"sequence\":0}\n",
+  "cas_manifest": {
+    "schema_version": "foi-o-nz.cas-manifest.v0.1.0",
+    "generated_at": "2026-12-14T00:00:00Z",
+    "root_digest": "da9aef4c11b7c692c0cbc1b4a1813a1410b8b32b4d7a355e1df64f5b1288c570",
+    "entry_count": 1,
+    "total_bytes": 142,
+    "entries": [
+      {
+        "uri": "sha256:d9aac63b3fb88910d96a2bdbbaf720d32ff2a21e3f9071d442b6de385f69e3bd",
+        "sha256": "d9aac63b3fb88910d96a2bdbbaf720d32ff2a21e3f9071d442b6de385f69e3bd",
+        "media_type": "application/x-ndjson",
+        "byte_size": 142,
+        "path": "records.jsonl",
+        "source_path": "records.jsonl",
+        "record_count": 1,
+        "record_type": "file",
+        "metadata": {}
+      }
+    ],
+    "limitations": [
+      "Content addressing proves byte-level integrity only; it does not certify legal correctness.",
+      "External storage publication, access controls, and retention policies are outside this manifest."
+    ]
+  },
+  "materialised_cas": {
+    "ok": true,
+    "input": "records.jsonl",
+    "output_dir": "cas",
+    "index_output": "cas-index.jsonl",
+    "record_count": 1,
+    "root_digest": "efd73a06d954be57cb8cac9bb0dc4aca69a24191c0a54198dba3fc0465093921"
+  },
+  "cas_index_jsonl": "{\"byte_size\":142,\"media_type\":\"application/json\",\"metadata\":{\"sequence\":0,\"source_record_id\":\"fixture:event:1\"},\"path\":\"cas/1e/1e9b30684a3ee7e2ffacfa4ed5b9a3363330f320e7bfb2038e66eecb84529365.json\",\"record_count\":1,\"record_type\":\"json_record\",\"sha256\":\"1e9b30684a3ee7e2ffacfa4ed5b9a3363330f320e7bfb2038e66eecb84529365\",\"source_path\":\"records.jsonl\",\"uri\":\"sha256:1e9b30684a3ee7e2ffacfa4ed5b9a3363330f320e7bfb2038e66eecb84529365\"}\n",
+  "oci_manifest_digest": "1c877b095c4960b8d074948288af22f666a7f319235231d207455682a6c7c27e",
+  "oci_manifest_json": "{\"annotations\":{\"nz.foio.agent_boundary\":\"process-support-only\",\"org.opencontainers.image.created\":\"2026-12-14T00:00:00+00:00\",\"org.opencontainers.image.title\":\"foi-o-nz artefact bundle\"},\"artifactType\":\"application/vnd.foi-o-nz.artifact.bundle.v0.1+json\",\"blobs\":[{\"annotations\":{\"nz.foio.agent_boundary\":\"artifact_only_no_legal_decision\",\"org.opencontainers.image.title\":\"records.jsonl\"},\"digest\":\"sha256:d9aac63b3fb88910d96a2bdbbaf720d32ff2a21e3f9071d442b6de385f69e3bd\",\"mediaType\":\"application/x-ndjson\",\"size\":142}],\"mediaType\":\"application/vnd.foi-o-nz.artifact.bundle.v0.1+json\",\"schemaVersion\":2}",
+  "oci_index_json": "{\n  \"manifests\": [\n    {\n      \"annotations\": {\n        \"org.opencontainers.image.ref.name\": \"foi-o-nz-artifacts\"\n      },\n      \"digest\": \"sha256:1c877b095c4960b8d074948288af22f666a7f319235231d207455682a6c7c27e\",\n      \"mediaType\": \"application/vnd.foi-o-nz.artifact.bundle.v0.1+json\",\n      \"size\": 604\n    }\n  ],\n  \"schemaVersion\": 2\n}",
+  "lineage": {
+    "schema_version": "foi-o-nz.lineage-graph.v0.1.0",
+    "generated_at": "2026-12-14T00:00:00Z",
+    "graph_id": "foio-nz:lineage:4c270d362b3bd6f976c24cd3",
+    "nodes": [
+      {
+        "node_id": "foio-nz:artifact:bc413abae8267bafc9ec921d",
+        "kind": "derived",
+        "path": "records.jsonl",
+        "sha256": "d9aac63b3fb88910d96a2bdbbaf720d32ff2a21e3f9071d442b6de385f69e3bd",
+        "media_type": "application/x-ndjson",
+        "byte_size": 142,
+        "role": "derived_artifact"
+      }
+    ],
+    "edges": [],
+    "limitations": [
+      "Edges are convention-derived unless an upstream run manifest supplies explicit dependencies.",
+      "Lineage describes artifact production and validation context; it does not certify legal correctness."
+    ]
+  }
+}

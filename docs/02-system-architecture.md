@@ -37,10 +37,13 @@ public metadata, not an implementation dependency for FOI-O governance.
 
 ### 2. Archive layer
 
-`fyi-cli` captures source and delta inputs and executes active archive orchestration
-(succeeding `fyi-archive`). It preserves source material, produces manifests and
-publication packages, and sends versioned datasets to Hugging Face (`fyi-archive-nz`)
-and preservation services. Historical captures and citations referencing `fyi-archive`
+`fyi-cli` captures source and delta inputs; the capture/archive orchestration
+cutover remains subject to verification under [#195](https://github.com/edithatogo/foi-o/issues/195).
+`fyi-archive` was reported as not archived on GitHub on 2026-12-04. Preserve
+both interfaces until exact command and schema ownership is reconciled.
+The archive layer preserves source material, produces manifests and
+publication packages, and sends rights-cleared versioned datasets to Hugging Face
+(`fyi-archive-nz` and private evidence) and preservation services. Historical captures and citations referencing `fyi-archive`
 remain preserved as valid historical provenance. This layer prioritises fidelity over
 interpretation.
 

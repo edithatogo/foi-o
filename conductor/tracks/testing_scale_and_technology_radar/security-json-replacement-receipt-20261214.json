@@ -1,0 +1,78 @@
+{
+  "receipt_kind": "security_json_replacement_qualification",
+  "recorded_on": "2026-12-14",
+  "candidate_base": "560f08f2c5325f0559bb6659058416e878807acd",
+  "replaces_prior_receipt": false,
+  "python": "3.14.5",
+  "backend": {
+    "distribution": "meteorjson",
+    "version": "3.13.0",
+    "direct_import": true,
+    "orjson_importable": false,
+    "compatibility_extra_selected": false,
+    "native_wheel": {
+      "url": "https://files.pythonhosted.org/packages/2e/71/b097f6d91cd6e08ca8e1b902a8deaf4be5cfee701fdb5b2dec318d8adb91/meteorjson-3.13.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "hash": "sha256:c8e024b2f490f69eae8cdcf7c1c6132bf832f091ff749b63e401daa60ae3312a",
+      "size": 131918,
+      "upload-time": "2026-12-09T17:06:08.34Z"
+    }
+  },
+  "lock_generators": {
+    "uv": "0.11.8",
+    "pixi": "0.86.0"
+  },
+  "sha256": {
+    "uv.lock": "584da9114a6ac811efb68811e99d3b5d0f7048802113198930710a46033021b4",
+    "pixi.lock": "4987a9a236abe72c203605b640facb7a9420b607752566b2b21864ef71440a6f",
+    "tests/fixtures/encoding_legacy_v1.json": "7d65ad5199da0ba10b59179b2f50ab6b899a347220ad1d406f6450da1f9dcca3"
+  },
+  "audit": {
+    "command": "pip-audit --format json",
+    "exit_code": 0,
+    "dependency_records": 162,
+    "external_distributions_audited": 161,
+    "known_vulnerabilities": 0,
+    "natural_skips": [
+      {
+        "name": "foi-o-nz",
+        "reason": "Dependency not found on PyPI and could not be audited: foi-o-nz (0.8.1)"
+      }
+    ],
+    "custom_ignored_advisories": [],
+    "raw_report_sha256": "d4d429fb141a9862069093d9a304aed19c7547688f14107e3b53988711ba8aa5"
+  },
+  "validation": {
+    "pre_change_failures": 5,
+    "pre_change_passes": 22,
+    "final_focused_passes": 70,
+    "encoding_statement_coverage_percent": 100,
+    "encoding_branch_coverage_percent": 100,
+    "whole_tree_ruff": "passed",
+    "focused_ty": "passed",
+    "focused_basedpyright": "passed",
+    "environment_parity": "passed",
+    "pixi_lock_check": "passed",
+    "hosted_ci": "pending_new_candidate_head"
+  },
+  "legacy_contracts": {
+    "ledger_algorithm_changed": false,
+    "schemas_changed": false,
+    "historical_evidence_rewritten": false,
+    "frozen_ledger_verifies": true,
+    "tamper_detected": true,
+    "cas_oci_raw_bytes_preserved": true,
+    "reserialized_fixture_digests_preserved": true,
+    "lineage_identifiers_preserved": true,
+    "stdlib_is_byte_equivalent": false
+  },
+  "retirement": {
+    "target_date": "2027-05-01",
+    "upstream_support_end": "2027-05-31",
+    "long_term_migration_complete": false
+  },
+  "sources": [
+    "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+    "https://github.com/trailofbits/meteorjson",
+    "https://docs.python.org/3.14/library/json.html"
+  ]
+}

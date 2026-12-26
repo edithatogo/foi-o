@@ -1,9 +1,9 @@
 # FOI-O NZ schema/ontology coverage matrix
 
 This matrix links the operational schema layer, semantic layer, examples, tests,
-and agent-boundary rules. Counts are current for the repository state inspected
-on 2026-07-19 and should be regenerated when the ontology or schema inventory
-changes materially.
+and agent-boundary rules. The coverage mappings originated in the 2026-07-19
+snapshot. Inventory counts were regenerated on 2026-12-15 and should be updated
+when files in the listed artefact classes are added or removed.
 
 | Coverage area | Operational contract | Semantic surface | Example evidence | Test evidence | Boundary rule |
 | --- | --- | --- | --- | --- | --- |
@@ -36,14 +36,14 @@ changes materially.
 
 | Artefact class | Count |
 | --- | ---:|
-| JSON Schema files | 207 |
+| JSON Schema files | 208 |
 | Example files | 290 |
 | Documentation files | 115 |
 | OWL ontology files | 1 |
 | SHACL files | 1 |
 | SKOS vocabulary files | 4 |
 | Mapping files | 6 |
-| Python test modules | 198 |
+| Python test modules | 201 |
 
 ## Semantic Snapshot
 

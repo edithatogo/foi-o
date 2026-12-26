@@ -14,25 +14,38 @@ def validate_with_shacl(
     *,
     data_format: str = "turtle",
     shapes_format: str = "turtle",
+    parse_only: bool = False,
 ) -> dict[str, Any]:
     """Validate RDF data against SHACL shapes.
 
-    If pySHACL is unavailable, this performs parse-only validation and returns a
-    clear degraded-mode status instead of failing the whole repository workflow.
+    By default, missing pySHACL fails the check. Set ``parse_only=True`` to
+    check RDF syntax explicitly without evaluating constraints. ``ok`` reports
+    success of the requested check; ``conforms`` is unknown (None) unless SHACL
+    validation ran, and otherwise reports conformance to the supplied shapes.
     """
     data = Graph()
     data.parse(data_graph, format=data_format)
     shapes = Graph()
     shapes.parse(shapes_graph, format=shapes_format)
+    if parse_only:
+        return {
+            "ok": True,
+            "conforms": None,
+            "mode": "parse_only",
+            "data_triples": len(data),
+            "shape_triples": len(shapes),
+            "warning": "SHACL constraints were not evaluated (parse-only mode)",
+        }
     try:
         from pyshacl import validate  # type: ignore[import-not-found]
     except ModuleNotFoundError:
         return {
-            "ok": True,
-            "mode": "parse_only_pyshacl_not_installed",
+            "ok": False,
+            "conforms": None,
+            "mode": "pyshacl_unavailable",
             "data_triples": len(data),
             "shape_triples": len(shapes),
-            "warning": "install pyshacl for full SHACL constraint validation",
+            "warning": "pySHACL is unavailable; install it with uv sync --extra rdf",
         }
     conforms, report_graph, report_text = validate(
         data,
@@ -44,6 +57,7 @@ def validate_with_shacl(
     )
     return {
         "ok": bool(conforms),
+        "conforms": bool(conforms),
         "mode": "pyshacl",
         "data_triples": len(data),
         "shape_triples": len(shapes),

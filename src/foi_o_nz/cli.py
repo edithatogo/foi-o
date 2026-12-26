@@ -128,7 +128,7 @@ def doctor() -> None:
 
     checks = {
         "python-package": True,
-        "orjson": importlib.util.find_spec("orjson") is not None,
+        "meteorjson": importlib.util.find_spec("meteorjson") is not None,
         "msgspec": importlib.util.find_spec("msgspec") is not None,
         "polars": importlib.util.find_spec("polars") is not None,
         "duckdb": importlib.util.find_spec("duckdb") is not None,
@@ -781,9 +781,15 @@ def export_jsonld_context(
 def validate_shacl(
     data_graph: Annotated[Path, typer.Argument(help="Data graph RDF file")],
     shapes_graph: Annotated[Path, typer.Option("--shapes", help="SHACL shapes graph")],
+    parse_only: Annotated[
+        bool,
+        typer.Option(
+            "--parse-only", help="Check RDF syntax only; do not evaluate SHACL constraints"
+        ),
+    ] = False,
 ) -> None:
-    """Validate RDF with SHACL when pySHACL is installed, else parse-only."""
-    result = validate_with_shacl(data_graph, shapes_graph)
+    """Validate RDF with SHACL; missing pySHACL fails unless --parse-only is requested."""
+    result = validate_with_shacl(data_graph, shapes_graph, parse_only=parse_only)
     console.print_json(json.dumps(result))
     if not result["ok"]:
         raise typer.Exit(code=1)
@@ -833,7 +839,11 @@ def chunk_jsonl_command(
     if kind not in {"request", "event"}:
         console.print("kind must be 'request' or 'event'", style="red")
         raise typer.Exit(code=2)
-    result = chunk_jsonl(input, output, kind=cast("Literal['request', 'event']", kind))
+    result = chunk_jsonl(
+        input,
+        output,
+        kind=cast("Literal['request', 'event']", kind),  # ty: ignore[redundant-cast]
+    )
     console.print_json(json.dumps(result))
 
 
@@ -1052,7 +1062,7 @@ def export_graph_command(
         events_jsonl=events_jsonl,
         chunks_jsonl=chunks_jsonl,
         risks_jsonl=risks_jsonl,
-        fmt=cast("GraphFormat", fmt),
+        fmt=cast("GraphFormat", fmt),  # ty: ignore[redundant-cast]
     )
     console.print_json(json.dumps(result))
 
@@ -1095,7 +1105,7 @@ def sample_goldset_command(
         input,
         output,
         manifest_output,
-        kind=cast("RecordKind", kind),
+        kind=cast("RecordKind", kind),  # ty: ignore[redundant-cast]
         limit=limit,
         seed=seed,
         per_stratum=per_stratum,
@@ -1115,7 +1125,11 @@ def export_annotation_tasks_command(
     if fmt not in {"foio", "label-studio"}:
         console.print("format must be 'foio' or 'label-studio'", style="red")
         raise typer.Exit(code=2)
-    result = write_annotation_tasks(review_queue_jsonl, output, fmt=cast("AnnotationFormat", fmt))
+    result = write_annotation_tasks(
+        review_queue_jsonl,
+        output,
+        fmt=cast("AnnotationFormat", fmt),  # ty: ignore[redundant-cast]
+    )
     console.print_json(json.dumps(result))
 
 

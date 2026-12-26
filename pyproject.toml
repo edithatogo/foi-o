@@ -43,7 +43,7 @@ dependencies = [
   "typer>=0.16.0",
   "rich>=13.9.0",
   "loguru>=0.7.2",
-  "orjson>=3.10.0",
+  "meteorjson>=3.13,<4",
   "msgspec>=0.18.0",
   "defusedxml>=0.7.1",
 ]
@@ -304,6 +304,6 @@ strict = [
 baselineFile = "basedpyright-baseline.json"
 
 [tool.ty.rules]
-unresolved-import = "error"
-unresolved-attribute = "error"
+import-not-found = "error"
+missing-attribute = "error"
 invalid-assignment = "error"

@@ -3,7 +3,7 @@
   <process id="remainingEvidenceAndReleaseGates" isExecutable="false">
     <startEvent id="start" name="Inventory pinned evidence"/>
     <parallelGateway id="prepareSplit" name="Prepare evidence lanes"/>
-    <task id="nzPayload" name="Recover or replace NZ payload"/>
+    <task id="nzPayload" name="Freeze NZ corpus inventory and rights partitions"/>
     <task id="auFixtures" name="Prepare official Australian fixture packets"/>
     <task id="cthLedger" name="Verify AU-CTH ledger candidate"/>
     <task id="releaseAllowlist" name="Prepare public-safe release allow-list"/>
@@ -21,7 +21,7 @@
     <exclusiveGateway id="qldDecision" name="Sole maintainer approves QLD scope?"/>
     <exclusiveGateway id="mirrorGate" name="Sole maintainer approves mirror scope?"/>
     <exclusiveGateway id="cthDecision" name="Sole maintainer approves frame and execution?"/>
-    <task id="nzWork" name="Run only bounded authorized NZ work"/>
+    <task id="nzWork" name="Run all eligible authorized NZ shards"/>
     <task id="cthWork" name="Run only bounded authorized AU-CTH work"/>
     <exclusiveGateway id="releaseScope" name="Manifest includes new empirical outputs?"/>
     <exclusiveGateway id="empiricalReady" name="Exact empirical outputs approved?"/>

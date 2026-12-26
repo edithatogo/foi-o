@@ -179,7 +179,7 @@ def tasks_from_chunks(
             continue
         risk = risk_by_source.get(source_id)
         raw_priority = str(risk.get("risk_level", "medium")) if risk is not None else "medium"
-        priority = cast(
+        priority = cast(  # ty: ignore[redundant-cast]
             "Literal['low', 'medium', 'high']",
             raw_priority if raw_priority in {"low", "medium", "high"} else "medium",
         )
