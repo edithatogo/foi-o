@@ -9,6 +9,12 @@
   "rangeStrategy": "replace",
   "packageRules": [
     {
+      "description": "Keep the Pixi runtime on the project and lockfile Python minor",
+      "matchFileNames": ["pixi.toml"],
+      "matchDepNames": ["python"],
+      "allowedVersions": ">=3.14,<3.15"
+    },
+    {
       "description": "Group fast-moving AI SDK updates into one reviewable PR",
       "matchPackageNames": ["openai", "litellm", "instructor", "fastmcp"],
       "groupName": "ai-sdk",
