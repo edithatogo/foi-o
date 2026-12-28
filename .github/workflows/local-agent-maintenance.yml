@@ -52,7 +52,7 @@ jobs:
       standards_ref: '06cbb4d763719f0ef00ea22b519c9f496482b8de'
       task_type: ${{ inputs.task_type || 'auto' }}
       task_prompt: ${{ inputs.task_prompt || '' }}
-      precheck_command: 'bin="$(mktemp -d)" && python3 -Im pip install --disable-pip-version-check --only-binary=:all: --no-deps --require-hashes --target "$bin" -r /dev/stdin <<< ''uv==0.13.6 --hash=sha256:22759b8895e1103578de6fb4cd27e94b4399d021023378d29f01333717751fba'' && "$bin/bin/uv" --no-config run --no-project --python 3.15.3 python -I scripts/check_env_parity.py && git diff --check'
+      precheck_command: 'bin="$(mktemp -d)" && python3 -Im pip install --disable-pip-version-check --only-binary=:all: --no-deps --require-hashes --target "$bin" -r /dev/stdin <<< ''uv==0.14.0 --hash=sha256:db600d1278ae358b79cad74f956e1e147a9d234303dbf67c2749bb9f0446bb66'' && "$bin/bin/uv" --no-config run --no-project --python 3.15.3 python -I scripts/check_env_parity.py && git diff --check'
       runner_os: 'ubuntu-latest'
       inactivity_days: 90
       dry_run: ${{ inputs.dry_run != false }}
