@@ -76,7 +76,8 @@ dev = [
   "pytest-xdist>=3.8.0",
   "hypothesis>=6.130.0",
   "ruff>=0.15.16",
-  "basedpyright>=1.39.9",
+  "ruff>=0.17.0,<1",
+  "ty>=1.5.0,<2",
   "ty>=0.0.46",
   "pre-commit>=4.0.0",
   "typos>=1.28.0",
@@ -282,26 +283,6 @@ allowed-unresolved-imports = [
   "scripts",
   "scripts.**",
 ]
-
-[tool.basedpyright]
-include = ["src", "tests", "scripts"]
-exclude = [
-  "**/__pycache__",
-  "data",
-  "generated",
-  "external",
-  "src/foi_o_nz/bounded_pilot_stage_runtime.py",
-]
-typeCheckingMode = "standard"
-# Strict mode is ratcheted over the repaired runtime modules first. Expand this
-# list as legacy JSON-boundary typing is narrowed; all other files remain under
-# the zero-diagnostic standard gate.
-strict = [
-  "src/foi_o_nz/cli.py",
-  "src/foi_o_nz/encoding.py",
-  "src/foi_o_nz/goldset.py",
-]
-baselineFile = "basedpyright-baseline.json"
 
 [tool.ty.rules]
 import-not-found = "error"
